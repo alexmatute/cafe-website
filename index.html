@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Lucas Café — Menu</title>
 <meta name="description" content="Lucas Café menu at the Lucas Museum of Narrative Art: salads, pizza, burgers, tacos and soft serve.">
 <meta name="theme-color" content="#F3EFEA">
@@ -129,7 +134,144 @@ footer .arc{border-color:rgba(207,187,175,.16);width:620px;right:-180px;bottom:-
   .f-in{grid-template-columns:1fr}
   .nav-in{padding:14px 20px;gap:18px}.sec,.filters,.palette{padding-left:20px;padding-right:20px}
 }
-@media (prefers-reduced-motion:reduce){.card{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ===== Responsive & device polish ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
+.fwrap{display:flex;flex-wrap:wrap;gap:20px}
+.fgroup small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.chips small{display:none}
+.chip[aria-pressed="true"]{}
+.grab{display:none}
+/* safe areas (notch, Dynamic Island, punch-hole, home indicator) */
+.nav-in{padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
+.hero,.sec,.filters,.palette,.f-in{padding-left:max(32px,env(safe-area-inset-left));padding-right:max(32px,env(safe-area-inset-right))}
+.f-in{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.hero{min-height:min(88vh,980px);min-height:min(88svh,980px)}
+.modal{padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+.mbox{max-height:92vh;max-height:92dvh;overscroll-behavior:contain}
+/* hover effects only where hover exists */
+@media (hover:none){
+  .card:hover .ph img,.mosaic div:hover img{transform:none}
+  .chip:hover{border-color:var(--ink);color:inherit}
+  .chip.on:hover{color:var(--paper)}
+  .links a:hover{border-color:transparent;color:inherit}
+  .links a.on{border-color:var(--orange);color:var(--orange)}
+}
+/* comfortable touch targets */
+@media (pointer:coarse){
+  .chip{min-height:44px;padding:10px 18px}
+  .links a{padding:14px 0}
+  .close{width:44px;height:44px}
+}
+/* tablets & unfolded foldables (portrait) */
+@media (max-width:1024px){
+  .hero{gap:32px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:32px 20px}
+}
+/* phones */
+@media (max-width:640px){
+  :root{--pad:20px}
+  html{scroll-padding-top:72px}
+  .nav-in{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px;padding-left:max(18px,env(safe-area-inset-left));padding-right:0;gap:14px}
+  .links{gap:20px;padding-right:max(18px,env(safe-area-inset-right));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);padding-left:14px;scroll-snap-type:x proximity}
+  .links a{font-size:12px;letter-spacing:.12em;scroll-snap-align:center}
+  .mlogo{height:28px}
+  .hero,.sec,.filters,.palette,.f-in{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+  .hero{padding-top:36px;padding-bottom:24px;gap:36px}
+  .hero h1{font-size:clamp(46px,15vw,84px);margin:16px 0 18px}
+  .hero p{font-size:17px}
+  .cta{margin-top:26px;width:100%;justify-content:center}
+  .hero-art{max-width:100%;aspect-ratio:1/1}
+  .mosaic{gap:10px}.mosaic div:nth-child(1){transform:translateY(14px)}.mosaic div:nth-child(4){transform:translateY(-14px)}
+  /* palette: swipeable strip */
+  .palette{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-radius:0;margin-top:28px;scrollbar-width:none}
+  .palette::-webkit-scrollbar{display:none}
+  .sw{flex:0 0 44%;min-width:150px;padding:64px 16px 14px;border-radius:8px;scroll-snap-align:start}
+  .sw span{font-size:19px}
+  /* filters: two horizontal swipe rows */
+  .filters{margin-top:56px;display:block}
+  .filters h2{margin-bottom:18px}
+  .fwrap{display:block}
+  .fgroup{margin-bottom:14px}
+  .fgroup small{font-size:11px;margin-bottom:6px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * max(18px,env(safe-area-inset-right))) 0 calc(-1 * max(18px,env(safe-area-inset-left)));padding:2px max(18px,env(safe-area-inset-right)) 4px max(18px,env(safe-area-inset-left));scroll-snap-type:x proximity;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap}
+  /* sections */
+  .sec{padding-top:56px}
+  .sec-head{margin-bottom:20px;padding-top:16px;gap:14px}
+  .sec-head h3{font-size:clamp(30px,9vw,44px)}
+  /* compact list cards */
+  .grid{grid-template-columns:1fr;gap:0}
+  .card{display:grid;grid-template-columns:clamp(92px,30vw,128px) 1fr;grid-template-areas:"ph meta" "ph desc" "ph allg";column-gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+  .card:last-child{border-bottom:0}
+  .ph{grid-area:ph;aspect-ratio:1/1;border-radius:10px}
+  .meta{grid-area:meta;margin-top:0;flex-direction:column;gap:2px}
+  .meta h4{font-size:20px}
+  .price{font-size:15px;color:var(--orange)}
+  .desc{grid-area:desc;font-size:14px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .allg{grid-area:allg;font-size:10.5px;margin-top:8px;letter-spacing:.1em}
+  .tags{top:6px;left:6px;gap:4px}.tag{font-size:9.5px;padding:3px 6px}
+  /* bottom sheet */
+  .modal{align-items:flex-end;padding:0}
+  .mbox{grid-template-columns:1fr;border-radius:20px 20px 0 0;max-height:94vh;max-height:94dvh;animation:sheet .38s cubic-bezier(.2,.8,.2,1);position:relative;touch-action:pan-y}
+  @keyframes sheet{from{transform:translateY(100%)}}
+  .grab{display:block;position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:rgba(255,255,255,.85);z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  .mbox .mimg{min-height:0;height:auto;aspect-ratio:4/3;max-height:42vh;max-height:42dvh}
+  .mbody{padding:24px max(20px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+  .mbody h5{font-size:34px}
+  .mbody{position:static}
+  .close{top:14px;right:14px;z-index:3;background:rgba(251,249,246,.92);border-color:transparent;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  footer{margin-top:72px}
+  .f-in{padding-top:56px;gap:28px}
+}
+/* very narrow: Galaxy Z Fold cover screen, small Androids (≤ 359px) */
+@media (max-width:359px){
+  .hero h1{font-size:44px}
+  .mlogo{height:24px}
+  .card{grid-template-columns:84px 1fr;column-gap:12px}
+  .meta h4{font-size:18px}
+  .desc{-webkit-line-clamp:2}
+  .eyebrow{font-size:11px;letter-spacing:.16em}
+  .sw{flex-basis:70%}
+}
+/* phones in landscape */
+@media (max-height:500px) and (orientation:landscape){
+  .hero{min-height:auto;grid-template-columns:1.2fr .8fr;padding-top:28px}
+  .hero h1{font-size:clamp(44px,8vw,72px)}
+  .hero-art{max-width:300px;justify-self:end}
+  .cta{width:auto}
+  .modal{align-items:center;padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left))}
+  .mbox{grid-template-columns:.9fr 1.1fr;max-height:96vh;max-height:96dvh;border-radius:14px}
+  .mbox .mimg{min-height:0;max-height:none;aspect-ratio:auto}
+  .mbody{padding:26px 28px;position:relative}
+  .mbody h5{font-size:32px}
+  .close{top:14px;right:14px}
+}
+/* dual-screen / foldables spanning the hinge (Surface Duo, Galaxy Fold/Flip, Pixel Fold) */
+@media (horizontal-viewport-segments:2){
+  .hero{grid-template-columns:env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));padding-left:0;padding-right:0;max-width:none}
+  .hero>div:first-child{padding:0 32px}
+  .hero-art{padding:0 32px}
+  .grid{column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 28px)}
+  .modal{justify-content:flex-end;padding:0}
+  .mbox{grid-template-columns:1fr;width:env(viewport-segment-width 1 0);max-width:none;height:100dvh;max-height:none;border-radius:0}
+}
+@media (vertical-viewport-segments:2){
+  /* tabletop / Flex mode: keep the sheet on the bottom half */
+  .modal{align-items:flex-end;padding:0}
+  .mbox{max-height:calc(100dvh - env(viewport-segment-top 0 1));border-radius:16px 16px 0 0;grid-template-columns:1fr 1fr}
+  .hero{min-height:env(viewport-segment-bottom 0 0)}
+}
+@media (min-width:1600px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+}
+.mbox .mimg{overflow:hidden;position:relative}.mbox .mimg img{position:absolute;inset:0}
+#mdesc{display:block;-webkit-line-clamp:unset;overflow:visible}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -161,9 +303,9 @@ footer .arc{border-color:rgba(207,187,175,.16);width:620px;right:-180px;bottom:-
 
 <div class="filters" id="menu">
   <h2>The Menu</h2>
-  <div style="display:flex;flex-wrap:wrap;gap:20px">
-    <div class="chips" id="diet"><small>Dietary</small></div>
-    <div class="chips" id="avoid"><small>Avoid allergen</small></div>
+  <div class="fwrap">
+    <div class="fgroup"><small>Dietary</small><div class="chips" id="diet" role="group" aria-label="Dietary"></div></div>
+    <div class="fgroup"><small>Avoid allergen</small><div class="chips" id="avoid" role="group" aria-label="Avoid allergen"></div></div>
   </div>
 </div>
 
@@ -181,7 +323,7 @@ footer .arc{border-color:rgba(207,187,175,.16);width:620px;right:-180px;bottom:-
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="mbox">
+  <div class="mbox" id="mbox"><div class="grab" aria-hidden="true"></div>
     <div class="mimg" id="mimg"></div>
     <div class="mbody">
       <button class="close" id="mclose" aria-label="Close">×</button>
@@ -232,12 +374,12 @@ MENU.forEach((s,si)=>{
 const dietBox=document.getElementById('diet'), avoidBox=document.getElementById('avoid');
 Object.entries(DIETS).forEach(([k,v])=>{
   const b=document.createElement('button'); b.className='chip'; b.textContent=v;
-  b.onclick=()=>{diet=diet===k?null:k; [...dietBox.querySelectorAll('.chip')].forEach(x=>x.classList.remove('on')); if(diet)b.classList.add('on'); apply();};
+  b.setAttribute('aria-pressed','false');b.onclick=()=>{diet=diet===k?null:k; [...dietBox.querySelectorAll('.chip')].forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')}); if(diet){b.classList.add('on');b.setAttribute('aria-pressed','true')} apply();};
   dietBox.appendChild(b);
 });
 ALLERGENS.forEach(a=>{
   const b=document.createElement('button'); b.className='chip avoid'; b.textContent='No '+a.toLowerCase();
-  b.onclick=()=>{avoid.has(a)?avoid.delete(a):avoid.add(a); b.classList.toggle('on'); apply();};
+  b.setAttribute('aria-pressed','false');b.onclick=()=>{avoid.has(a)?avoid.delete(a):avoid.add(a); b.setAttribute('aria-pressed',b.classList.toggle('on')); apply();};
   avoidBox.appendChild(b);
 });
 function apply(){
@@ -270,9 +412,23 @@ function openModal(it,cat){
   $('mcat').textContent=cat; $('mname').textContent=it.name; $('mprice').textContent=it.price; $('mdesc').textContent=it.desc;
   $('mlist').innerHTML=it.ingredients.map(x=>`<li>${x}</li>`).join('');
   $('mallg').innerHTML=(it.allergens.length?'Contains <b>'+it.allergens.join(' · ')+'</b>':'No major allergens listed')+(it.diet.length?'<br><br>'+it.diet.map(d=>DIETS[d]).join(' · '):'');
-  modal.classList.add('open'); document.body.style.overflow='hidden';
+  modal.classList.add('open'); lockScroll(true); $('mbox').scrollTop=0; lastFocus=document.activeElement; if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>$('mclose').focus({preventScroll:true}),50);
 }
-function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+let lastFocus=null, savedY=0;
+function lockScroll(on){
+  // iOS-safe scroll lock (keeps position, no jump behind the sheet)
+  if(on){savedY=scrollY;Object.assign(document.body.style,{position:'fixed',top:-savedY+'px',left:'0',right:'0',width:'100%'});}
+  else{Object.assign(document.body.style,{position:'',top:'',left:'',right:'',width:''});scrollTo({top:savedY,behavior:'instant'});}
+}
+function closeModal(){if(!modal.classList.contains('open'))return;modal.classList.remove('open');$('mbox').style.transform='';lockScroll(false);lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
+// swipe down to close the bottom sheet (touch devices)
+(()=>{const box=$('mbox');let y0=null,dy=0;
+  box.addEventListener('touchstart',e=>{if(box.scrollTop<=0){y0=e.touches[0].clientY;dy=0;box.style.transition='none'}},{passive:true});
+  box.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){box.style.transform=`translateY(${dy}px)`}},{passive:true});
+  box.addEventListener('touchend',()=>{if(y0==null)return;box.style.transition='transform .25s ease';if(dy>110){box.style.transform='translateY(100%)';setTimeout(closeModal,200)}else box.style.transform='';y0=null});
+})();
+// cards are keyboard accessible
+document.querySelectorAll('.card').forEach(c=>{c.tabIndex=0;c.setAttribute('role','button');c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}})});
 $('mclose').onclick=closeModal; modal.onclick=e=>{if(e.target===modal)closeModal()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 </script>
