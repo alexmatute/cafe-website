@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Café — Menu</title>
+<meta name="description" content="Lucas Café menu at the Lucas Museum of Narrative Art: salads, pizza, burgers, tacos and soft serve.">
+<meta name="theme-color" content="#F3EFEA">
+<link rel="icon" href="/images/logo-mark.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/300-italic.css">
+<style>
+:root{
+  --cream:#F3EFEA; --paper:#FBF9F6; --ink:#231F20; --muted:#6E6662;
+  --orange:#F05A28; --sand:#CFBBAF; --blush:#F1C0B0; --line:#E2D9D2;
+  --serif:"Newsreader",Georgia,serif; --sans:"Jost","Futura","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:20;background:rgba(243,239,234,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1320px;margin:auto;display:flex;align-items:center;gap:28px;padding:16px 32px}
+.brand{font-family:var(--serif);font-size:24px;letter-spacing:-.01em;white-space:nowrap;display:flex;align-items:center;gap:14px}
+.mlogo{height:40px;width:auto;display:block}
+@media (max-width:900px){.mlogo{height:30px}}
+.f-logo{height:72px;width:auto;margin-bottom:28px;filter:brightness(1.05)}
+.brand b{font-weight:400;color:var(--orange)}
+.links{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:6px 0;border-bottom:1.5px solid transparent;transition:border-color .2s,color .2s}
+.links a:hover,.links a.on{border-color:var(--orange);color:var(--orange)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;min-height:88vh;display:grid;grid-template-columns:1.1fr .9fr;max-width:1320px;margin:auto;padding:72px 32px 56px;gap:40px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);font-weight:500}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(64px,10vw,152px);line-height:.92;letter-spacing:-.035em;margin:22px 0 28px}
+.hero h1 em{font-style:italic;color:var(--orange)}
+.hero p{font-size:19px;line-height:1.55;max-width:470px;color:var(--muted);font-weight:300}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:36px;background:var(--ink);color:var(--paper);padding:16px 28px;border-radius:999px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;transition:background .25s}
+.cta:hover{background:var(--orange)}
+.hero-art{position:relative;aspect-ratio:1/1.08;width:100%}
+.arc{position:absolute;border-radius:50%;border:clamp(34px,5vw,64px) solid var(--sand);width:118%;aspect-ratio:1;right:-38%;bottom:-48%}
+.blob{position:absolute;background:var(--blush);width:42%;aspect-ratio:1;right:-6%;bottom:6%;clip-path:polygon(0 0,100% 0,100% 18%,62% 18%,100% 100%,52% 100%,18% 18%,0 18%)}
+.mosaic{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+.mosaic div{background:var(--paper);border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(35,31,32,.35)}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mosaic div:hover img{transform:scale(1.05)}
+.mosaic div:nth-child(1){transform:translateY(24px)} .mosaic div:nth-child(4){transform:translateY(-24px)}
+
+/* PALETTE */
+.palette{max-width:1320px;margin:40px auto 0;padding:0 32px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-radius:6px;overflow:hidden}
+.sw{padding:84px 20px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.sw span{display:block;font-family:var(--serif);text-transform:none;letter-spacing:0;font-size:22px;margin-bottom:4px}
+
+/* FILTERS */
+.filters{max-width:1320px;margin:96px auto 0;padding:0 32px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.filters h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5vw,64px);letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips small{width:100%;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.chip{border:1px solid var(--ink);background:transparent;font:inherit;font-size:13px;letter-spacing:.06em;padding:8px 16px;border-radius:999px;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--orange);color:var(--orange)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.avoid.on{background:var(--orange);border-color:var(--orange)}
+
+/* SECTIONS */
+.sec{max-width:1320px;margin:auto;padding:88px 32px 8px}
+.sec-head{display:flex;align-items:baseline;gap:20px;border-top:1px solid var(--ink);padding-top:22px;margin-bottom:36px}
+.sec-head .num{font-size:13px;letter-spacing:.18em;color:var(--orange);font-weight:500}
+.sec-head h3{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.4vw,56px);letter-spacing:-.02em}
+.sec-head p{margin-left:auto;color:var(--muted);font-size:14px;font-weight:300;max-width:340px;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:40px 28px}
+.card{display:flex;flex-direction:column;cursor:pointer;animation:rise .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.card.hide{display:none}
+.ph{position:relative;aspect-ratio:4/5;background:var(--paper);overflow:hidden;border-radius:4px}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.06)}
+.ph .tile{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(155deg,var(--blush),var(--sand));font-family:var(--serif);font-size:30px;font-style:italic;color:var(--paper);padding:24px;text-align:center}
+.tags{position:absolute;top:12px;left:12px;display:flex;gap:6px}
+.tag{background:var(--paper);font-size:11px;font-weight:500;letter-spacing:.08em;padding:5px 9px;border-radius:999px}
+.tag.spicy{background:var(--orange);color:#fff}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-top:16px;align-items:baseline}
+.meta h4{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;letter-spacing:-.01em}
+.price{font-size:16px;font-weight:500;white-space:nowrap}
+.desc{color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:8px;font-weight:300}
+.allg{margin-top:12px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.allg b{color:var(--orange);font-weight:500}
+.empty{display:none;color:var(--muted);font-style:italic;font-family:var(--serif);font-size:22px}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(35,31,32,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex}
+.mbox{background:var(--paper);max-width:980px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;border-radius:6px;animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.98)}}
+.mbox .mimg{background:var(--cream);min-height:420px}
+.mbox .mimg img{width:100%;height:100%;object-fit:cover}
+.mbody{padding:44px 40px;position:relative}
+.mbody h5{font-family:var(--serif);font-weight:300;font-size:44px;line-height:1;letter-spacing:-.02em;margin:10px 0 18px}
+.mbody .p{font-size:20px;font-weight:500;color:var(--orange)}
+.mbody ul{list-style:none;margin:22px 0;border-top:1px solid var(--line)}
+.mbody li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.close{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:none;font-size:20px;cursor:pointer}
+.close:hover{background:var(--ink);color:var(--paper)}
+
+/* FOOTER */
+footer{margin-top:120px;background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.f-in{max-width:1320px;margin:auto;padding:80px 32px 40px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;position:relative;z-index:1}
+footer h6{font-family:var(--serif);font-weight:300;font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.03em}
+footer h6 em{color:var(--orange)}
+footer .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin-bottom:12px}
+footer p{font-weight:300;line-height:1.7;font-size:15px}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:22px;font-size:12px;color:var(--sand);letter-spacing:.06em}
+footer .arc{border-color:rgba(207,187,175,.16);width:620px;right:-180px;bottom:-360px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:48px}
+  .hero-art{max-width:520px}
+  .palette{grid-template-columns:repeat(2,1fr)}
+  .mbox{grid-template-columns:1fr}.mbox .mimg{min-height:280px;max-height:46vh}
+  .sec-head p{display:none}
+  .f-in{grid-template-columns:1fr}
+  .nav-in{padding:14px 20px;gap:18px}.sec,.filters,.palette{padding-left:20px;padding-right:20px}
+}
+@media (prefers-reduced-motion:reduce){.card{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <a href="#top" class="brand"><svg class="mlogo" role="img" aria-label="Lucas Museum of Narrative Art" xmlns="http://www.w3.org/2000/svg" width="230" height="48" viewBox="0 0 230 48" fill="#20272A"> <path d="M17.4043 0.715485L35.4583 47.5784C35.4583 47.5784 35.4965 47.6295 35.5348 47.6295C35.573 47.6295 35.5985 47.604 35.6113 47.572L41.5401 30.3945L30.1862 0.715485H17.4043Z"></path> <path d="M11.5706 0.715485H0V47.8467C0 47.8914 0.031875 47.9234 0.0765 47.9234C0.095625 47.9234 0.11475 47.917 0.1275 47.9042C7.21013 41.4395 11.5706 32.3876 11.5706 22.0325V0.715485Z"></path> <path d="M20.0358 25.5651C19.9911 25.5651 19.9593 25.597 19.9529 25.6354C18.3528 35.786 15.3119 41.7078 9.79112 47.4379C9.77837 47.4506 9.76562 47.4698 9.76562 47.4954C9.76562 47.5401 9.7975 47.572 9.84212 47.572H20.1186V25.6545C20.1186 25.6098 20.0804 25.5715 20.0358 25.5715V25.5651Z"></path> <path d="M87.1281 21.8855H86.395L86.0508 22.8054C84.9479 25.7759 83.7749 26.7596 81.1356 26.7596C80.326 26.7596 79.867 26.7085 79.4016 26.6382L79.3761 14.5776C79.3761 13.6066 79.7395 13.0061 80.4535 12.955L81.9516 12.8336V12.3289H73.7789V12.8336L74.9774 12.9294C76.0994 13.0252 76.2269 13.6513 76.2269 14.5264L76.2078 25.3223C76.2078 26.3061 75.6978 26.5999 74.8881 26.6702L73.7598 26.7916V27.3409H86.3886L87.1218 21.8855H87.1281Z"></path> <path d="M166.369 33.5885C166.369 34.4062 166.975 35.2494 168.027 35.2494C169.079 35.2494 169.71 34.4062 169.71 33.5885C169.71 32.7709 169.123 31.9276 168.027 31.9276C166.93 31.9276 166.369 32.7709 166.369 33.5885Z"></path> <path d="M58.2871 0C58.2871 0 58.2488 0.00638808 58.2361 0.0191642C51.2045 6.47751 46.793 15.5805 46.793 25.8909V47.572H58.3636V0.0766569C58.3636 0.0319404 58.3317 0 58.2871 0Z"></path> <path d="M155.123 16.6793V17.1456L155.633 17.1711C156.634 17.2478 156.71 17.3692 156.71 17.8099V24.5685C156.71 26.5297 157.883 27.6795 159.719 27.6795C161.065 27.6795 162.289 26.8235 163.532 25.6481V27.7306L167.86 26.6702V26.3253L167.318 26.1847C166.439 25.942 166.343 25.8206 166.343 24.5494V16.6856H161.925V17.152L162.556 17.1775C163.264 17.2286 163.532 17.2989 163.532 17.7397V25.0157C162.894 25.482 162.359 25.7248 161.575 25.7248C160.204 25.7248 159.496 25.2329 159.496 23.4442V16.6856H155.123V16.6793Z"></path> <path d="M172.807 27.0344C171.328 27.0344 170.365 25.7376 170.002 24.8177L169.587 23.8467L168.918 23.8212L169.065 26.9769V27.0088L169.096 27.0216C169.562 27.2005 170.104 27.3538 170.709 27.4752C171.315 27.5965 171.972 27.654 172.66 27.654C175.656 27.654 177.154 25.8781 177.154 24.0959C177.154 22.7799 176.581 21.7962 175.038 21.1318L172.112 19.8222C171.43 19.5412 171.162 19.0621 171.162 18.436C171.162 17.5034 171.959 16.9412 173.068 16.9412C173.699 16.9412 174.26 17.2287 174.573 17.4587L176.013 19.867L176.032 19.8925L176.67 19.867L176.549 16.5452V16.4813L175.51 16.7368C175.191 16.6282 174.828 16.5324 174.432 16.4621C174.031 16.3918 173.584 16.3535 173.119 16.3535C170.722 16.3535 168.956 17.6758 168.956 19.6753C168.956 21.004 169.861 22.1092 171.073 22.5755L173.285 23.5082C174.203 23.8723 174.834 24.3833 174.834 25.2713C174.834 26.2614 173.827 27.0535 172.813 27.0535L172.807 27.0344Z"></path> <path d="M141.009 26.8299L140.136 26.7597C138.886 26.6639 138.319 25.7759 138.319 24.2044V13.5108H138.44L143.553 27.1877H144.286L149.494 13.4853H149.59L149.615 25.0668C149.615 26.2997 149.443 26.6575 148.512 26.7341L147.365 26.8299V27.3346H154.868V26.8299L154.039 26.7086C153.064 26.5616 152.841 26.4403 152.841 25.1179L152.866 14.0474C152.866 13.1275 153.134 12.9103 153.823 12.8656L155.168 12.7698V12.2651H149.322L145.287 23.0227H145.21L141.251 12.2651H135.552V12.7698L136.234 12.8656C137.19 13.0125 137.7 13.2745 137.7 14.2646L137.675 24.0639C137.675 25.7312 137.305 26.6383 136.011 26.7597L135.297 26.8299V27.3346H140.996V26.8299H141.009Z"></path> <path d="M79.7443 36.5462C76.2508 36.5462 73.7773 39.1206 73.7773 42.2571C73.7773 45.3937 76.0022 47.917 79.5212 47.917C83.0402 47.917 85.4882 45.3426 85.4882 42.1358C85.4882 38.929 83.2378 36.5526 79.7443 36.5526V36.5462ZM79.6232 47.2909C78.9857 47.2909 78.4757 47.0674 78.0805 46.6521C77.2708 45.8217 76.882 44.3333 76.882 41.9058C76.882 39.1589 77.8127 37.1531 79.5722 37.1531C80.2543 37.1531 80.7197 37.4214 81.0895 37.7919C81.8736 38.5776 82.339 40.0724 82.339 42.4999C82.339 45.2915 81.3381 47.2909 79.6232 47.2909Z"></path> <path d="M183.677 27.7051C186.023 27.7051 187.611 26.453 188.592 24.2236L188.159 24C187.375 25.2712 186.489 25.8909 185.194 25.8909C183.046 25.8909 181.554 24.0511 181.554 21.3809C181.554 21.1126 181.58 20.7038 181.605 20.5313L188.363 20.6399C188.414 20.4163 188.433 20.0841 188.433 19.8605C188.433 17.8994 187.011 16.2832 184.347 16.2832C181.019 16.2832 178.686 18.8576 178.686 22.2624C178.686 25.399 180.777 27.6987 183.684 27.6987L183.677 27.7051ZM183.977 16.9348C185.061 16.9348 185.602 18.3274 185.602 19.9691L181.624 19.9947C181.828 18.238 182.836 16.9348 183.983 16.9348H183.977Z"></path> <path d="M105.411 27.7051C107.662 27.7051 109.249 26.4531 110.231 24.2236L109.938 24.0767C109.179 25.3479 108.204 25.8909 106.903 25.8909C104.729 25.8909 103.333 24.2428 103.333 21.3745C103.333 18.8257 104.557 16.9348 106.342 16.9348C107.254 16.9348 107.719 17.3053 107.719 17.6695C107.719 18.0655 107.502 18.2316 107.502 18.6916C107.502 19.4262 108.012 19.8925 108.72 19.8925C109.53 19.8925 110.033 19.3304 110.033 18.6085C110.033 17.1648 108.695 16.3535 106.202 16.3535C102.772 16.3535 100.324 18.9407 100.324 22.32C100.324 25.431 102.473 27.7115 105.411 27.7115V27.7051Z"></path> <path d="M114.502 21.828C113.724 22.1283 113.093 22.4477 112.622 22.7671C112.15 23.0929 111.799 23.457 111.589 23.8403C111.378 24.2299 111.264 24.6579 111.264 25.1179C111.264 25.4628 111.334 25.8014 111.474 26.1144C111.614 26.4274 111.806 26.7021 112.054 26.9193C112.296 27.1429 112.59 27.3218 112.908 27.4495C113.234 27.5837 113.578 27.6475 113.935 27.6475C114.598 27.6475 115.203 27.4431 115.739 27.0279C116.255 26.6318 116.765 26.1527 117.263 25.6034C117.345 26.9129 118.244 27.6667 119.277 27.6667C120.686 27.6667 122.025 25.6417 122.025 25.6417L121.68 25.2776C121.68 25.2776 121.1 26.025 120.641 26.025C120.093 26.025 120.004 25.2392 120.036 24.8176L120.227 20.4418C120.31 18.9278 120.061 17.8482 119.487 17.2286C118.914 16.6153 117.932 16.3279 116.6 16.3279C115.127 16.3279 113.667 16.8836 113.151 17.1839C112.182 17.746 111.429 18.1676 111.429 19.0939C111.429 19.8158 112.01 20.3651 112.73 20.3651C113.45 20.3651 114.03 19.8158 114.03 19.0939C114.03 18.3721 113.469 18.0782 113.469 17.8355C113.469 17.5736 114.132 17.2797 114.974 17.2797C115.733 17.2797 116.332 17.5416 116.753 18.0527C117.173 18.5637 117.371 19.3431 117.339 20.3588L117.32 20.9528C116.223 21.2275 115.28 21.515 114.515 21.8088L114.502 21.828ZM117.263 24.9709C116.995 25.2329 116.651 25.5139 116.396 25.6417C116.134 25.7758 115.847 25.8397 115.529 25.8397C115.121 25.8397 114.776 25.6928 114.489 25.3926C114.209 25.0987 114.062 24.6899 114.062 24.1916C114.062 23.9105 114.107 23.6422 114.203 23.3995C114.298 23.1567 114.47 22.9204 114.713 22.6904C114.961 22.4604 115.299 22.2432 115.726 22.0452C116.141 21.8536 116.676 21.6747 117.32 21.515L117.256 24.9646L117.263 24.9709Z"></path> <path d="M188.847 46.1921C186.698 46.1921 185.207 44.3524 185.207 41.6822C185.207 41.4139 185.232 41.005 185.258 40.8325L192.015 40.9411C192.066 40.7176 192.085 40.3854 192.085 40.1618C192.085 38.2007 190.664 36.5845 187.999 36.5845C184.671 36.5845 182.338 39.1589 182.338 42.5637C182.338 45.7003 184.429 48 187.336 48C189.682 48 191.269 46.7479 192.251 44.5185L191.818 44.2949C191.033 45.5661 190.147 46.1858 188.853 46.1858L188.847 46.1921ZM187.636 37.2297C188.719 37.2297 189.261 38.6223 189.261 40.264L185.283 40.2896C185.487 38.5328 186.494 37.2297 187.642 37.2297H187.636Z"></path> <path d="M182.746 37.4086V36.9167H178.519V37.4086L179.055 37.5044C179.839 37.6513 180.107 37.8494 180.107 38.3604C180.107 38.8012 179.96 39.2931 179.788 39.7594L178.003 44.5121L175.682 38.584C175.612 38.386 175.561 38.1943 175.561 38.0474C175.561 37.728 175.759 37.5555 176.294 37.4853L176.811 37.4086V36.9167H170.818V37.4086L171.233 37.4853C171.94 37.6066 172.163 37.8494 172.457 38.5648L176.345 47.8276H177.372L180.623 39.4464C181.139 38.0985 181.331 37.6322 182.434 37.4597L182.752 37.4086H182.746Z"></path> <path d="M197.282 27.7306L201.7 26.6702V26.3253L201.158 26.2167C200.278 25.9739 200.093 25.8206 200.093 24.543V16.6793H195.866V17.1456L196.306 17.1711C197.014 17.2222 197.282 17.2925 197.282 17.7333V25.0093C196.644 25.4756 196.109 25.7184 195.325 25.7184C193.954 25.7184 193.246 25.2265 193.246 23.4378V16.6793H188.994V17.1456L189.383 17.1711C190.384 17.2478 190.46 17.3692 190.46 17.8099V24.5685C190.46 26.5297 191.633 27.6795 193.469 27.6795C194.815 27.6795 196.039 26.8235 197.282 25.6481V27.7306Z"></path> <path d="M162.3 46.2816C161.299 46.2816 160.808 45.7578 160.808 44.1927V38.3859H163.939L164.124 37.5299H160.802V34.5722H160.254C159.667 36.0415 158.558 36.9422 156.391 37.5235V38.5328H158.112L157.991 44.4099C157.94 46.8821 158.966 47.8914 160.923 47.8914C162.632 47.8914 163.875 46.7735 164.563 45.9047L164.436 45.5278C163.843 45.9622 163.39 46.2816 162.294 46.2816H162.3Z"></path> <path d="M169.511 46.5435V36.5973L165.195 37.7919V38.2135L165.673 38.3348C166.553 38.5776 166.7 38.7756 166.7 40.0468V46.5116C166.7 46.9013 166.432 47.029 165.724 47.0737L165.259 47.0993V47.5656H171.105V47.0993L170.691 47.0737C169.69 47.0226 169.518 46.9013 169.518 46.5371L169.511 46.5435Z"></path> <path d="M229.366 45.5278C228.773 45.9622 228.321 46.2816 227.224 46.2816C226.223 46.2816 225.732 45.7578 225.732 44.1927V38.3859H228.862L229.047 37.5299H225.726V34.5722H225.178C224.591 36.0415 223.482 36.9422 221.314 37.5235V38.5328H223.036L222.915 44.4099C222.864 46.8821 223.89 47.8914 225.847 47.8914C227.556 47.8914 228.799 46.7735 229.487 45.9047L229.36 45.5278H229.366Z"></path> <path d="M93.215 31.0843C90.7479 31.0843 88.0066 32.8985 87.8855 35.8371L87.86 37.1147H86.126L85.8965 37.9707H87.8855V46.6329C87.8855 46.9268 87.6177 47.0226 86.9292 47.0481L86.3682 47.0737V47.5656H92.6604V47.0737L91.8189 47.0481C90.818 47.0226 90.6969 46.8757 90.6969 46.6585V37.9707H93.4317L93.6294 37.1147H90.6969V35.4154C90.6969 33.1349 90.9646 31.787 91.8444 31.787C92.8707 31.787 92.3607 33.9462 94.0947 33.9462C94.8789 33.9462 95.51 33.3585 95.51 32.5983C95.51 31.7423 94.7769 31.0779 93.215 31.0779V31.0843Z"></path> <path d="M219.179 36.5718C217.911 36.5718 216.833 37.8238 215.953 38.8523V36.5973L211.746 37.7472V38.239L212.116 38.3349C212.995 38.5776 213.142 38.7756 213.142 40.0469V46.4222C213.142 46.9396 212.849 47.0993 211.944 47.0993H211.74C210.611 47.0993 209.693 46.5883 209.011 44.576L204.657 31.8382H204.217C203.898 32.5984 202.751 33.4288 201.992 33.6269L202.19 34.4573L199.404 42.2252C197.887 46.4413 197.351 46.8055 196.153 46.9779L195.617 47.0482V47.5656H201.559V47.0482L200.679 46.9779C199.455 46.8821 199.066 46.5116 199.066 45.9239C199.066 45.4065 199.321 44.7293 199.761 43.4517L200.437 41.5225H204.625L205.69 44.7549C205.887 45.3937 206.034 45.8089 206.034 46.1986C206.034 46.6138 205.766 46.9332 205.059 46.9843L204.153 47.0546V47.572H217.745V47.1057L216.935 47.0801C216.228 47.029 215.96 46.9588 215.96 46.518V39.9063C216.546 38.929 217.133 38.2902 217.719 38.2902C218.306 38.2902 218.357 39.1717 219.383 39.1717C220.065 39.1717 220.703 38.6798 220.703 37.9196C220.703 37.1595 220.186 36.5718 219.186 36.5718H219.179ZM200.634 40.9093L202.611 35.2367L204.44 40.9093H200.634Z"></path> <path d="M219.746 26.2103V19.2025C219.746 17.4905 218.79 16.3343 216.96 16.3343C215.564 16.3343 214.321 17.2669 213.027 18.4871C212.784 17.1647 211.854 16.3343 210.285 16.3343C208.94 16.3343 207.716 17.1903 206.473 18.3657V16.3598L202.266 17.5097V18.0016L202.635 18.0974C203.515 18.3401 203.662 18.5382 203.662 19.8094V26.2741C203.662 26.7149 203.394 26.7916 202.686 26.8363L202.297 26.8618V27.3282H207.895V26.8618L207.455 26.8363C206.747 26.7852 206.48 26.7149 206.48 26.2741V18.9981C207.117 18.5318 207.653 18.289 208.386 18.289C209.584 18.289 210.292 18.7809 210.292 20.5696V26.1783C210.292 26.6191 210.171 26.8171 209.412 26.8427L208.896 26.8682V27.3346H214.544V26.8682L214.155 26.8427C213.154 26.766 213.078 26.6446 213.078 26.2039V19.0748C213.741 18.5382 214.302 18.289 215.06 18.289C216.259 18.289 216.966 18.7809 216.966 20.5696V26.1783C216.966 26.6191 216.845 26.8171 216.087 26.8427L215.57 26.8682V27.3346H221.219V26.8682L220.83 26.8427C219.829 26.766 219.752 26.6446 219.752 26.2039L219.746 26.2103Z"></path> <path d="M109.459 33.0008L110.339 33.0966C111.754 33.2882 112.15 34.1953 112.15 35.8115L112.175 43.0364H112.105L104.296 32.4961H99.3105V32.9369C100.273 32.9369 100.923 33.8056 101.516 34.6744L101.44 43.9946C101.44 45.9558 101.076 46.8054 99.897 46.9715L99.2148 47.0673V47.572H104.774V47.0673L104.041 46.9715C102.645 46.7798 102.052 46.1155 102.052 44.116L102.026 35.0641H102.096L111.831 47.7189H112.685L112.755 35.9329C112.755 34.2656 113.144 33.2435 114.298 33.0966L115.057 33.0008V32.4961H109.459V33.0008Z"></path> <path d="M99.8701 26.6702V26.3253L99.3282 26.1847C98.4484 25.942 98.3528 25.8206 98.3528 24.5494V16.6857H93.9349V17.152L94.5661 17.1775C95.2737 17.2287 95.5414 17.2989 95.5414 17.7397V25.0157C94.9039 25.482 94.3684 25.7248 93.5843 25.7248C92.2137 25.7248 91.5061 25.2329 91.5061 23.4443V16.6857H87.1328V17.152L87.6428 17.1775C88.6437 17.2542 88.7202 17.3756 88.7202 17.8164V24.5749C88.7202 26.5361 89.8932 27.6859 91.7292 27.6859C93.0743 27.6859 94.2983 26.8299 95.5414 25.6545V27.737L99.8701 26.6766V26.6702Z"></path> <path d="M125.715 45.5597C125.53 45.745 125.364 45.8983 125.199 46.0324C125.039 46.1602 124.874 46.2241 124.708 46.2241C124.446 46.2241 124.255 46.1347 124.121 45.943C123.981 45.7514 123.93 45.4384 123.962 45.0167L124.153 40.6409C124.236 39.1269 123.987 38.0473 123.414 37.4277C122.84 36.8145 121.871 36.5014 120.539 36.5014C119.984 36.5014 119.391 36.5845 118.766 36.7442C118.142 36.9039 117.555 37.1275 117.032 37.4022C116.503 37.6768 116.057 38.0026 115.706 38.3604C115.483 38.5967 115.343 38.9097 115.343 39.2611C115.343 39.9829 115.929 40.5706 116.643 40.5706C117.357 40.5706 117.95 39.9829 117.95 39.2611C117.95 38.9736 117.855 38.7117 117.702 38.5009H117.708C117.625 38.3795 117.549 38.2709 117.472 38.1815C117.383 38.0729 117.377 38.0282 117.377 38.009C117.377 37.9388 117.447 37.8174 117.791 37.6705C118.084 37.5427 118.448 37.4788 118.881 37.4788C119.64 37.4788 120.239 37.7407 120.66 38.2518C121.08 38.7628 121.278 39.5422 121.246 40.5579L121.227 41.152C120.131 41.4266 119.187 41.7141 118.422 42.008C117.644 42.3082 117.013 42.6276 116.541 42.947C116.07 43.2728 115.719 43.6369 115.509 44.0202C115.298 44.4099 115.184 44.8379 115.184 45.2978C115.184 45.6428 115.254 45.9813 115.394 46.2944C115.534 46.6074 115.725 46.8821 115.974 47.0993C116.216 47.3228 116.51 47.5017 116.828 47.6295C117.153 47.7636 117.498 47.8275 117.855 47.8275C118.518 47.8275 119.123 47.6231 119.659 47.2078C120.175 46.8118 120.685 46.3327 121.182 45.7833C121.265 46.4477 121.482 46.9651 121.82 47.3101C122.171 47.6678 122.63 47.8467 123.191 47.8467C123.49 47.8467 123.777 47.7764 124.051 47.6486C124.325 47.5145 124.587 47.3484 124.829 47.144C125.071 46.9396 125.301 46.7224 125.505 46.4924C125.702 46.2688 125.881 46.058 126.027 45.86L126.053 45.8216L125.741 45.5086L125.702 45.547L125.715 45.5597ZM121.119 45.2339C120.851 45.4958 120.583 45.6939 120.328 45.828C120.067 45.9622 119.78 46.0261 119.461 46.0261C119.053 46.0261 118.709 45.8791 118.422 45.5789C118.142 45.285 117.995 44.8762 117.995 44.3779C117.995 44.0969 118.046 43.8286 118.135 43.5858C118.231 43.3431 118.403 43.1067 118.645 42.8767C118.894 42.6468 119.232 42.4296 119.659 42.2315C120.073 42.0399 120.609 41.861 121.253 41.7013L121.112 45.2339H121.119Z"></path> <path d="M156.206 45.5597C156.021 45.745 155.856 45.8983 155.69 46.0324C155.53 46.1602 155.365 46.2241 155.199 46.2241C154.938 46.2241 154.746 46.1347 154.612 45.943C154.472 45.7514 154.421 45.4384 154.453 45.0167L154.644 40.6409C154.727 39.1269 154.479 38.0473 153.905 37.4277C153.331 36.8145 152.362 36.5014 151.03 36.5014C150.475 36.5014 149.882 36.5845 149.258 36.7442C148.633 36.9039 148.046 37.1275 147.524 37.4022C146.994 37.6768 146.548 38.0026 146.198 38.3604H146.204C145.981 38.5967 145.841 38.9097 145.841 39.2611C145.841 39.9829 146.427 40.5706 147.147 40.5706C147.868 40.5706 148.454 39.9829 148.454 39.2611C148.454 38.9736 148.359 38.7117 148.206 38.5009H148.212C148.129 38.3795 148.053 38.2709 147.976 38.1815C147.887 38.0729 147.881 38.0282 147.881 38.009C147.881 37.9388 147.951 37.8174 148.295 37.6705C148.588 37.5427 148.951 37.4788 149.385 37.4788C150.144 37.4788 150.743 37.7407 151.164 38.2518C151.584 38.7628 151.782 39.5422 151.75 40.5579L151.731 41.152C150.634 41.4266 149.691 41.7141 148.926 42.008C148.148 42.3082 147.517 42.6276 147.045 42.947C146.574 43.2728 146.223 43.6369 146.013 44.0202C145.802 44.4099 145.688 44.8379 145.688 45.2978C145.688 45.6428 145.758 45.9813 145.898 46.2944C146.038 46.6074 146.229 46.8821 146.478 47.0993C146.72 47.3228 147.014 47.5017 147.332 47.6295C147.657 47.7636 148.002 47.8275 148.359 47.8275C149.022 47.8275 149.627 47.6231 150.163 47.2078C150.679 46.8118 151.189 46.3327 151.686 45.7833C151.769 46.4477 151.986 46.9651 152.324 47.3101C152.674 47.6678 153.133 47.8467 153.694 47.8467C153.994 47.8467 154.281 47.7764 154.555 47.6486C154.829 47.5145 155.091 47.3484 155.333 47.144C155.575 46.9396 155.805 46.7224 156.009 46.4924C156.206 46.2688 156.385 46.058 156.531 45.86L156.557 45.8216L156.244 45.5086L156.206 45.547V45.5597ZM151.61 45.2339C151.342 45.4958 151.074 45.6939 150.819 45.828C150.558 45.9622 150.271 46.0261 149.952 46.0261C149.544 46.0261 149.2 45.8791 148.913 45.5789C148.633 45.285 148.486 44.8762 148.486 44.3779C148.486 44.0969 148.537 43.8286 148.626 43.5858C148.722 43.3431 148.894 43.1067 149.136 42.8767C149.385 42.6468 149.723 42.4296 150.15 42.2315C150.564 42.0399 151.1 41.861 151.744 41.7013L151.603 45.2339H151.61Z"></path> <path d="M143.674 36.5717C142.405 36.5717 141.226 37.8238 140.346 38.8523V36.5973L136.139 37.7471V38.239L136.508 38.3348C137.388 38.5776 137.535 38.7756 137.535 40.0468V46.5116C137.535 46.9523 137.267 47.029 136.559 47.0737L136.171 47.0993V47.5656H142.169V47.0993L141.328 47.0737C140.62 47.0226 140.353 46.9523 140.353 46.5116V39.8999C140.939 38.9225 141.621 38.2837 142.214 38.2837C142.807 38.2837 142.852 39.1653 143.878 39.1653C144.56 39.1653 145.198 38.6734 145.198 37.9132C145.198 37.153 144.681 36.5653 143.68 36.5653L143.674 36.5717Z"></path> <path d="M134.137 36.5717C132.868 36.5717 131.689 37.8238 130.809 38.8523V36.5973L126.602 37.7471V38.239L126.971 38.3348C127.851 38.5776 127.998 38.7756 127.998 40.0468V46.5116C127.998 46.9523 127.73 47.029 127.022 47.0737L126.633 47.0993V47.5656H132.613V47.0993L131.791 47.0737C131.083 47.0226 130.815 46.9523 130.815 46.5116V39.8999C131.402 38.9225 132.084 38.2837 132.677 38.2837C133.27 38.2837 133.314 39.1653 134.341 39.1653C135.023 39.1653 135.66 38.6734 135.66 37.9132C135.66 37.153 135.144 36.5653 134.143 36.5653L134.137 36.5717Z"></path> <path d="M130.968 24.0894C130.968 22.7735 130.305 21.6875 128.762 21.0231L125.989 19.7902C125.307 19.5091 124.88 19.0173 124.88 18.3912C124.88 17.4586 125.766 16.9348 126.875 16.9348C127.506 16.9348 128.067 17.2222 128.38 17.4522L129.878 20.0266L129.897 20.0521L130.535 20.0266L130.356 16.3215L129.317 16.7239C128.998 16.6154 128.558 16.4493 128.163 16.379C127.761 16.3087 127.29 16.2448 126.824 16.2448C124.427 16.2448 122.693 17.6694 122.693 19.6625C122.693 20.9912 123.669 22.0963 124.874 22.5626L127.086 23.4953C128.004 23.8594 128.635 24.3705 128.635 25.2584C128.635 26.2486 127.628 27.0407 126.614 27.0407C125.135 27.0407 124.287 25.7439 123.917 24.824L123.446 23.6614L122.763 23.6806L122.967 26.9704C122.967 26.9704 123.905 27.3537 124.517 27.4687C125.122 27.5901 125.779 27.6476 126.467 27.6476C129.464 27.6476 130.962 25.8717 130.962 24.0894H130.968Z"></path> </svg></a>
+  <div class="links" id="links"></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div>
+    <div class="eyebrow">Exposition Park · Los Angeles</div>
+    <h1>Every plate<br>tells a <em>story.</em></h1>
+    <p>Built-to-order salads, stone-baked pizza, smash burgers, tacos and soft serve, made fresh daily at the museum café.</p>
+    <a class="cta" href="#menu">Explore the menu →</a>
+  </div>
+  <div class="hero-art">
+    <div class="arc"></div><div class="blob"></div>
+    <div class="mosaic" id="mosaic"></div>
+  </div>
+</header>
+
+<section class="palette" aria-label="Café palette">
+  <div class="sw" style="background:#F05A28;color:#fff"><span>Signal Orange</span>#F05A28</div>
+  <div class="sw" style="background:#231F20;color:#F3EFEA"><span>Ink</span>#231F20</div>
+  <div class="sw" style="background:#CFBBAF"><span>Sandstone</span>#CFBBAF</div>
+  <div class="sw" style="background:#F1C0B0"><span>Blush</span>#F1C0B0</div>
+  <div class="sw" style="background:#FBF9F6;box-shadow:inset 0 0 0 1px #E2D9D2"><span>Gallery White</span>#FBF9F6</div>
+</section>
+
+<div class="filters" id="menu">
+  <h2>The Menu</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:20px">
+    <div class="chips" id="diet"><small>Dietary</small></div>
+    <div class="chips" id="avoid"><small>Avoid allergen</small></div>
+  </div>
+</div>
+
+<main id="sections"></main>
+<p class="sec empty" id="empty">No dishes match these filters.</p>
+
+<footer>
+  <div class="arc"></div>
+  <div class="f-in">
+    <div><img src="/images/logo-mark.png" alt="Lucas Museum" class="f-logo"><h6>See you<br>at the <em>café.</em></h6></div>
+    <div><div class="k">Find us</div><p>Lucas Museum of Narrative Art<br>Exposition Park<br>Los Angeles, CA</p></div>
+    <div><div class="k">Good to know</div><p>V vegetarian · VE vegan · GF gluten free<br>Gluten free bun available on request.<br>Ask our team about allergens.</p></div>
+    <div class="legal">Menu items and prices subject to change. Please inform staff of any allergies before ordering.</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mbox">
+    <div class="mimg" id="mimg"></div>
+    <div class="mbody">
+      <button class="close" id="mclose" aria-label="Close">×</button>
+      <div class="eyebrow" id="mcat"></div>
+      <h5 id="mname"></h5>
+      <div class="p" id="mprice"></div>
+      <p class="desc" id="mdesc" style="font-size:16px;margin-top:16px"></p>
+      <ul id="mlist"></ul>
+      <div class="allg" id="mallg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const IMG = {"Caesar Salad": "/images/caesar-salad.jpg", "Greek Salad": "/images/greek-salad.jpg", "Thai Salad": "/images/thai-salad.jpg", "Turkey & Swiss Sandwich": "/images/turkey-swiss-sandwich.jpg", "Caprese Sandwich": "/images/caprese-sandwich.jpg", "PB&J": "/images/pb-j.jpg", "Fruit Cup": "/images/fruit-cup.jpg", "Tomato Soup": "/images/tomato-soup.jpg", "Mac & Cheese": "/images/mac-cheese.jpg", "Grill Cheese Sandwich": "/images/grill-cheese-sandwich.jpg", "Chicken Ramen": "/images/chicken-ramen.jpg", "Spaghetti Meatballs": "/images/spaghetti-meatballs.jpg", "Lentil Bolognese": "/images/lentil-bolognese.jpg", "NY Cheese Pizza": "/images/ny-cheese-pizza.jpg", "Pepperoni Pizza": "/images/pepperoni-pizza.jpg", "Margherita": "/images/margherita.jpg", "Meat Lovers": "/images/meat-lovers.jpg", "Luca Pizza": "/images/luca-pizza.jpg", "BBQ Chicken Pizza": "/images/bbq-chicken-pizza.jpg", "Deep Dish Detroit": "/images/deep-dish-detroit.jpg", "Deep Dish Veggie": "/images/deep-dish-veggie.jpg", "Classic Smash": "/images/classic-smash.jpg", "Veggie Burger": "/images/veggie-burger.jpg", "Plain Burger": "/images/plain-burger.jpg", "Thai Chicken Sandwich": "/images/thai-chicken-sandwich.jpg", "Chicken Tender": "/images/chicken-tender.jpg", "Fries": "/images/fries.jpg", "Chicken Adobo Taco": "/images/chicken-adobo-taco.jpg", "Carne Asada Taco": "/images/carne-asada-taco.jpg", "Mushroom Tinga Taco": "/images/mushroom-tinga-taco.jpg", "Chicken Quesadilla": "/images/chicken-quesadilla.jpg", "Chips & Guac": "/images/chips-guac.jpg", "Churros": "/images/churros.jpg", "SoftServe": "/images/softserve.jpg", "Sundae CC": "/images/sundae-cc.jpg", "Half & Half Sundae": "/images/half-half-sundae.jpg"};
+const MENU = [{"cat": "Salads", "note": "Built to order. Add a side of chicken $4.", "items": [{"name": "Chicken Caesar Salad", "img": "Caesar Salad", "price": "$14", "diet": [], "spicy": false, "desc": "Crisp romaine with shaved parmesan, garlic croutons and Caesar dressing, topped with grilled chicken.", "allergens": ["Fish", "Dairy", "Egg", "Wheat"], "ingredients": ["Romaine", "Shaved Parmesan", "Garlic Croutons", "Caesar Dressing", "Grilled Chicken"]}, {"name": "Greek Salad", "img": "Greek Salad", "price": "$14", "diet": ["V", "GF"], "spicy": false, "desc": "Romaine, feta cheese, cucumber, tomato, red onion and olives with red wine vinaigrette.", "allergens": ["Dairy"], "ingredients": ["Romaine", "Feta Cheese", "Cucumber", "Tomato", "Red Onion", "Olives", "Red Wine Vinaigrette"]}, {"name": "Thai Crunch Salad", "img": "Thai Salad", "price": "$14", "diet": ["VE"], "spicy": false, "desc": "Mixed greens, mango, cucumber and shaved carrot with crispy wonton strips and ginger Thai dressing.", "allergens": ["Wheat", "Soy"], "ingredients": ["Mixed Greens", "Mango", "Cucumber", "Shaved Carrot", "Crispy Wonton Strips", "Ginger Thai Dressing"]}]}, {"cat": "Sandwiches", "note": "Fresh grab-and-go classics.", "items": [{"name": "Turkey & Swiss on Sourdough", "img": "Turkey & Swiss Sandwich", "price": "$12", "diet": [], "spicy": false, "desc": "Oven-roasted turkey and swiss cheese with lettuce, tomato and mayonnaise on sourdough bread.", "allergens": ["Dairy", "Wheat", "Egg"], "ingredients": ["Sourdough Bread", "Oven-Roasted Turkey", "Swiss Cheese", "Lettuce", "Tomato", "Mayonnaise"]}, {"name": "Caprese on Focaccia", "img": "Caprese Sandwich", "price": "$13", "diet": ["V"], "spicy": false, "desc": "Fresh mozzarella, tomatoes, basil pesto and arugula on house focaccia.", "allergens": ["Dairy", "Wheat"], "ingredients": ["House Focaccia", "Fresh Mozzarella", "Tomatoes", "Basil Pesto", "Arugula"]}, {"name": "PB&J", "img": "PB&J", "price": "$4", "diet": ["V"], "spicy": false, "desc": "Classic peanut butter and grape jelly sandwich.", "allergens": ["Peanuts", "Wheat"], "ingredients": ["Bread", "Peanut Butter", "Grape Jelly"]}, {"name": "Seasonal Fruit Cup", "img": "Fruit Cup", "price": "$8", "diet": ["VE", "GF"], "spicy": false, "desc": "A cup of fresh seasonal fruit.", "allergens": [], "ingredients": ["Seasonal Fruit"]}]}, {"cat": "Soups & Favorites", "note": "Comfort, slow-simmered.", "items": [{"name": "Tomato Soup", "img": "Tomato Soup", "price": "$6", "diet": ["V"], "spicy": false, "desc": "Slow-simmered tomato soup served with garlic brioche croutons.", "allergens": ["Wheat"], "ingredients": ["Slow-Simmered Tomato Soup", "Garlic Brioche Croutons"]}, {"name": "Classic Mac & Cheese", "img": "Mac & Cheese", "price": "$8", "diet": ["V"], "spicy": false, "desc": "Pasta in a creamy cheddar bechamel, topped with breadcrumbs.", "allergens": ["Dairy", "Wheat"], "ingredients": ["Pasta", "Creamy Cheddar Bechamel", "Breadcrumbs"]}, {"name": "Grilled Cheese", "img": "Grill Cheese Sandwich", "price": "$2", "diet": ["V"], "spicy": false, "desc": "Buttered sourdough bread grilled with american and cheddar cheese.", "allergens": ["Dairy", "Wheat"], "ingredients": ["Buttered Sourdough Bread", "American Cheese", "Cheddar Cheese"]}]}, {"cat": "Noodles", "note": "Bowls made to order.", "items": [{"name": "Chicken Ramen", "img": "Chicken Ramen", "price": "$13", "diet": [], "spicy": false, "desc": "Noodles with marinated chicken and scallions; broth is added to order.", "allergens": ["Wheat", "Soy", "Egg", "Fish"], "ingredients": ["Noodles", "Marinated Chicken", "Scallions", "Broth (Added To Order)"]}, {"name": "Spaghetti & Meatballs", "img": "Spaghetti Meatballs", "price": "$14", "diet": [], "spicy": false, "desc": "Spaghetti with house marinara and beef meatballs, finished with parmesan.", "allergens": ["Dairy", "Wheat", "Egg"], "ingredients": ["Spaghetti", "House Marinara", "Beef Meatballs", "Parmesan"]}, {"name": "Lentil Bolognese", "img": "Lentil Bolognese", "price": "$13", "diet": ["VE", "GF"], "spicy": false, "desc": "Black lentil ragu and marinara sauce over gluten free rigatoni.", "allergens": [], "ingredients": ["Gluten Free Rigatoni", "Black Lentil Ragu", "Marinara Sauce"]}]}, {"cat": "Pizza", "note": "San Marzano D.O.P. tomato sauce.", "items": [{"name": "NY Cheese Pizza", "img": "NY Cheese Pizza", "price": "$8", "diet": ["V"], "spicy": false, "desc": "New York style cheese pizza with a Monterey Jack and mozzarella blend over San Marzano D.O.P. tomato sauce.", "allergens": ["Dairy", "Wheat"], "ingredients": ["San Marzano D.O.P. Tomato Sauce", "Monterey Jack & Mozzarella Blend", "Pizza Dough"]}, {"name": "Pepperoni Pizza", "img": "Pepperoni Pizza", "price": "$10", "diet": [], "spicy": false, "desc": "Pepperoni with a Monterey Jack and mozzarella blend over San Marzano D.O.P. tomato sauce.", "allergens": ["Dairy", "Wheat"], "ingredients": ["Pepperoni", "Monterey Jack & Mozzarella Blend", "San Marzano D.O.P. Tomato Sauce", "Pizza Dough"]}, {"name": "Margherita Pizza", "img": "Margherita", "price": "$9", "diet": ["V"], "spicy": false, "desc": "Fresh tomato, basil pesto and mozzarella over San Marzano D.O.P. tomato sauce, finished with balsamic glaze.", "allergens": ["Dairy", "Wheat"], "ingredients": ["Fresh Tomato", "Basil Pesto", "Mozzarella", "San Marzano D.O.P. Tomato Sauce", "Balsamic Glaze"]}, {"name": "Meat Lovers", "img": "Meat Lovers", "price": "$16", "diet": [], "spicy": false, "desc": "Fennel sausage, pancetta, pepperoni, ham and bacon with mozzarella and tomato sauce.", "allergens": ["Dairy", "Wheat"], "ingredients": ["Fennel Sausage", "Pancetta", "Pepperoni", "Ham", "Bacon", "Mozzarella", "Tomato Sauce"]}, {"name": "Luca Pizza", "img": "Luca Pizza", "price": "$11", "diet": ["VE"], "spicy": false, "desc": "Soyrizo, corn and jalapenos with cilantro mayo and a vegan mozzarella and parmesan blend.", "allergens": ["Wheat"], "ingredients": ["Soyrizo", "Corn", "Jalapenos", "Cilantro Mayo", "Vegan Mozzarella & Parmesan Blend"]}, {"name": "BBQ Chicken Pizza", "img": "BBQ Chicken Pizza", "price": "$14", "diet": [], "spicy": false, "desc": "Slow roasted chicken thigh, red onions and cilantro fresco with BBQ glaze and mozzarella.", "allergens": ["Dairy", "Wheat"], "ingredients": ["Slow Roasted Chicken Thigh", "Red Onions", "Cilantro Fresco", "Bbq Glaze", "Mozzarella"]}, {"name": "Deep Dish Detroit Triple Pork", "img": "Deep Dish Detroit", "price": "$14", "diet": [], "spicy": false, "desc": "Detroit-style deep dish with fennel sausage, pancetta, pepperoni, red onions, roasted peppers, mozzarella and San Marzano D.O.P. tomato sauce.", "allergens": ["Dairy", "Wheat"], "ingredients": ["Fennel Sausage", "Pancetta", "Pepperoni", "Red Onions", "Roasted Peppers", "Mozzarella", "San Marzano D.O.P. Tomato Sauce"]}, {"name": "Deep Dish Veggie Delight", "img": "Deep Dish Veggie", "price": "$14", "diet": ["V"], "spicy": false, "desc": "Deep dish with mushroom, bell peppers, red onions, cherry tomatoes, black olives and sun dried tomatoes.", "allergens": ["Dairy", "Wheat"], "ingredients": ["Mushroom", "Bell Peppers", "Red Onions", "Cherry Tomatoes", "Black Olives", "Sun Dried Tomatoes"]}]}, {"cat": "The Grill", "note": "Gluten free bun available on request.", "items": [{"name": "Classic Smash Burger", "img": "Classic Smash", "price": "$13", "diet": [], "spicy": false, "desc": "Prime angus beef with american cheese, burger sauce, caramelized onions and pickles on a toasted potato bun. gluten free bun available on request.", "allergens": ["Egg", "Dairy", "Wheat"], "ingredients": ["Toasted Potato Bun", "Prime Angus Beef", "American Cheese", "Burger Sauce", "Caramelized Onions", "Pickles"]}, {"name": "Veggie Burger", "img": "Veggie Burger", "price": "$10", "diet": ["VE"], "spicy": false, "desc": "Couscous-walnut patty with tomato, lettuce and pickles on a vegan potato bun.", "allergens": ["Wheat", "Tree Nuts"], "ingredients": ["Vegan Potato Bun", "Couscous-Walnut Patty", "Tomato", "Lettuce", "Pickles"]}, {"name": "Plain Smash Burger", "img": "Plain Burger", "price": "$8", "diet": [], "spicy": false, "desc": "Prime angus beef on a potato bun. gluten free bun available on request.", "allergens": ["Egg", "Dairy", "Wheat"], "ingredients": ["Potato Bun", "Prime Angus Beef"]}, {"name": "Thai Chicken Sandwich", "img": "Thai Chicken Sandwich", "price": "$14", "diet": [], "spicy": true, "desc": "Southern fried chicken breast with Thai chili sauce, slaw mix and shaved jalapeno.", "allergens": ["Egg", "Dairy", "Wheat", "Soy", "Chile"], "ingredients": ["Bun", "Southern Fried Chicken Breast", "Thai Chili Sauce", "Slaw Mix", "Shaved Jalapeno"]}, {"name": "Chicken Tenders & Fries", "img": "Chicken Tender", "price": "$16", "diet": [], "spicy": false, "desc": "Southern style chicken tenders served with seasoned fries.", "allergens": ["Egg", "Dairy", "Wheat"], "ingredients": ["Southern Style Chicken Tenders", "Seasoned Fries"]}, {"name": "Shoestring Fries", "img": "Fries", "price": "$8", "diet": ["VE", "GF"], "spicy": false, "desc": "Crispy seasoned shoestring fries.", "allergens": [], "ingredients": ["Crispy Seasoned Fries"]}]}, {"cat": "Tacos & Snacks", "note": "Tacos include 2 tacos & salsa. Guacamole side $4.", "items": [{"name": "Chicken Adobo Tacos", "img": "Chicken Adobo Taco", "price": "$14", "diet": [], "spicy": false, "desc": "Two tacos with slow-braised chicken, crema, onion and cilantro on flour or corn tortillas, with salsa. optional guacamole side.", "allergens": ["Dairy", "Wheat"], "ingredients": ["Flour Or Corn Tortillas", "Slow-Braised Chicken", "Crema", "Onion", "Cilantro", "Salsa"]}, {"name": "Carne Asada Tacos", "img": "Carne Asada Taco", "price": "$16", "diet": [], "spicy": false, "desc": "Two tacos with marinated skirt steak, salsa roja, citrus glaze, onion and cilantro on flour or corn tortillas. optional guacamole side.", "allergens": ["Wheat"], "ingredients": ["Flour Or Corn Tortillas", "Marinated Skirt Steak", "Salsa Roja", "Citrus Glaze", "Onion", "Cilantro"]}, {"name": "Mushroom Tinga Tacos", "img": "Mushroom Tinga Taco", "price": "$14", "diet": ["VE", "GF"], "spicy": false, "desc": "Two tacos with mushrooms and bell peppers on gluten free corn tortillas, with salsa. Optional guacamole side.", "allergens": [], "ingredients": ["GF corn tortillas", "Mushrooms", "Bell peppers", "Salsa"]}, {"name": "Chicken Quesadilla", "img": "Chicken Quesadilla", "price": "$14", "diet": [], "spicy": false, "desc": "Griddled flour tortilla with chicken tinga and Monterey Jack cheese, served with fresh pico de gallo.", "allergens": ["Wheat", "Dairy"], "ingredients": ["Griddled Flour Tortilla", "Chicken Tinga", "Monterey Jack Cheese", "Fresh Pico De Gallo"]}, {"name": "Chips & Guacamole", "img": "Chips & Guac", "price": "$10", "diet": ["VE", "GF"], "spicy": false, "desc": "House guacamole with crispy tortilla chips.", "allergens": [], "ingredients": ["House Guacamole", "Crispy Tortilla Chips"]}, {"name": "Churros", "img": "Churros", "price": "$6", "diet": ["VE"], "spicy": false, "desc": "Cinnamon sugar dusted churros with warm chocolate sauce.", "allergens": ["Wheat"], "ingredients": ["Churros", "Cinnamon Sugar", "Warm Chocolate Sauce"]}]}, {"cat": "Soft Serve", "note": "Sundaes $6.", "items": [{"name": "Soft Serve Cup", "img": "SoftServe", "price": "$4", "diet": ["V", "GF"], "spicy": false, "desc": "A cup of soft serve: choice of vanilla, chocolate or swirl.", "allergens": ["Dairy"], "ingredients": ["Vanilla, Chocolate Or Swirl Soft Serve"]}, {"name": "Cookies & Cream Sundae", "img": "Sundae CC", "price": "$6", "diet": ["V"], "spicy": false, "desc": "Choice of soft serve with Oreo cookie bits and whipped cream.", "allergens": ["Dairy", "Wheat", "Soy"], "ingredients": ["Soft Serve", "Oreo Cookie Bits", "Whipped Cream"]}, {"name": "Half & Half Sundae", "img": "Half & Half Sundae", "price": "$6", "diet": ["V"], "spicy": false, "desc": "Choice of soft serve with chocolate and caramel sauce and orange chocolate pearls.", "allergens": ["Dairy"], "ingredients": ["Soft Serve", "Chocolate Sauce", "Caramel Sauce", "Orange Chocolate Pearls"]}]}];
+const ALLERGENS = ["Dairy","Wheat","Egg","Soy","Fish","Peanuts","Tree Nuts"];
+const DIETS = {V:"Vegetarian",VE:"Vegan",GF:"Gluten Free"};
+let diet=null, avoid=new Set();
+
+const sec=document.getElementById('sections'), links=document.getElementById('links');
+MENU.forEach((s,si)=>{
+  const id='s'+si;
+  links.insertAdjacentHTML('beforeend',`<a href="#${id}" data-s="${id}">${s.cat}</a>`);
+  const el=document.createElement('section'); el.className='sec'; el.id=id;
+  el.innerHTML=`<div class="sec-head"><span class="num">${String(si+1).padStart(2,'0')}</span><h3>${s.cat}</h3><p>${s.note||''}</p></div><div class="grid"></div>`;
+  const g=el.querySelector('.grid');
+  s.items.forEach(it=>{
+    const c=document.createElement('article'); c.className='card'; c._it=it; c._cat=s.cat;
+    const tags=it.diet.map(d=>`<span class="tag">${d}</span>`).join('')+(it.spicy?'<span class="tag spicy">Spicy</span>':'');
+    const ph=IMG[it.img]?`<img loading="lazy" src="${IMG[it.img]}" alt="${it.name}">`:`<div class="tile">${it.name}</div>`;
+    c.innerHTML=`<div class="ph">${ph}<div class="tags">${tags}</div></div>
+      <div class="meta"><h4>${it.name}</h4><span class="price">${it.price}</span></div>
+      <p class="desc">${it.desc}</p>
+      <div class="allg">${it.allergens.length?'Contains <b>'+it.allergens.join(' · ')+'</b>':'No major allergens listed'}</div>`;
+    c.onclick=()=>openModal(it,s.cat);
+    g.appendChild(c);
+  });
+  sec.appendChild(el);
+});
+
+// hero mosaic
+['Luca Pizza','Classic Smash','Caesar Salad','Margherita'].forEach(k=>{
+  document.getElementById('mosaic').insertAdjacentHTML('beforeend',`<div><img src="${IMG[k]}" alt=""></div>`);
+});
+
+// filters
+const dietBox=document.getElementById('diet'), avoidBox=document.getElementById('avoid');
+Object.entries(DIETS).forEach(([k,v])=>{
+  const b=document.createElement('button'); b.className='chip'; b.textContent=v;
+  b.onclick=()=>{diet=diet===k?null:k; [...dietBox.querySelectorAll('.chip')].forEach(x=>x.classList.remove('on')); if(diet)b.classList.add('on'); apply();};
+  dietBox.appendChild(b);
+});
+ALLERGENS.forEach(a=>{
+  const b=document.createElement('button'); b.className='chip avoid'; b.textContent='No '+a.toLowerCase();
+  b.onclick=()=>{avoid.has(a)?avoid.delete(a):avoid.add(a); b.classList.toggle('on'); apply();};
+  avoidBox.appendChild(b);
+});
+function apply(){
+  let total=0;
+  document.querySelectorAll('.sec[id^=s]').forEach(s=>{
+    let n=0;
+    s.querySelectorAll('.card').forEach(c=>{
+      const it=c._it;
+      const ok=(!diet||it.diet.includes(diet)||(diet==='V'&&it.diet.includes('VE')))
+        && ![...avoid].some(a=>it.allergens.includes(a)||(a==='Tree Nuts'&&it.allergens.includes('Coconut')));
+      c.classList.toggle('hide',!ok); if(ok)n++;
+    });
+    s.style.display=n?'':'none'; total+=n;
+  });
+  document.getElementById('empty').style.display=total?'none':'block';
+}
+
+// reveal on scroll
+document.querySelectorAll('.card').forEach((c,i)=>{c.style.animationDelay=(i%4)*60+'ms'});
+
+// active nav link
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id));
+  const a=links.querySelector(`[data-s="${e.target.id}"]`); if(a)links.scrollTo({left:a.offsetLeft-links.clientWidth/2+a.clientWidth/2,behavior:'smooth'});}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.sec[id^=s]').forEach(s=>so.observe(s));
+
+// modal
+const modal=document.getElementById('modal');const $=id=>document.getElementById(id);
+function openModal(it,cat){
+  document.getElementById('mimg').innerHTML=IMG[it.img]?`<img src="${IMG[it.img]}" alt="${it.name}">`:`<div class="ph" style="height:100%;aspect-ratio:auto"><div class="tile">${it.name}</div></div>`;
+  $('mcat').textContent=cat; $('mname').textContent=it.name; $('mprice').textContent=it.price; $('mdesc').textContent=it.desc;
+  $('mlist').innerHTML=it.ingredients.map(x=>`<li>${x}</li>`).join('');
+  $('mallg').innerHTML=(it.allergens.length?'Contains <b>'+it.allergens.join(' · ')+'</b>':'No major allergens listed')+(it.diet.length?'<br><br>'+it.diet.map(d=>DIETS[d]).join(' · '):'');
+  modal.classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+$('mclose').onclick=closeModal; modal.onclick=e=>{if(e.target===modal)closeModal()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
